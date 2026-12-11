@@ -84,8 +84,10 @@ export function cashSymbol(cfg: ChainConfig | undefined, cashToken?: string): st
   return Object.entries(cfg.tokens).find(([, a]) => a.toLowerCase() === t)?.[0] ?? cfg.stablecoin.symbol;
 }
 
-/** Native gas tokens that are not ETH (every chain here pays gas in ETH today). */
-const NATIVE: Record<string, { name: string; symbol: string }> = {};
+/** Native gas tokens that are not ETH. */
+const NATIVE: Record<string, { name: string; symbol: string }> = {
+  'bnb-testnet': { name: 'BNB', symbol: 'tBNB' },
+};
 
 function toChain(c: ChainConfig): Chain {
   return defineChain({
