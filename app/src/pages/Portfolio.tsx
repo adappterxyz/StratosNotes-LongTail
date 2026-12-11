@@ -12,6 +12,7 @@ import { isAddress } from 'viem';
 import { BadgeCheck, Coins, FileText, Landmark, Lock, RefreshCw, Wallet } from 'lucide-react';
 import { CASH_ASSET, noteId, type NoteView } from '@sn/sdk';
 import { SolanaHoldings, useSolanaAccess } from '../components/access/SolanaAccess';
+import { EvmHoldings } from '../components/access/EvmAccess';
 import { entryFor, useAddress, useChains, useSigner } from '../lib/chains';
 import { errText, fmtMoney, fmtPct, isReceipt, lockedOn, nextEvent } from '../lib/format';
 import { useNotes, usePortfolio } from '../lib/live';
@@ -412,6 +413,19 @@ export default function Portfolio() {
             }
           />
         </div>
+      )}
+
+      {tab === 'subscribed' && address && notes && (
+        <EvmHoldings
+          address={address}
+          notes={notes
+            .map((n) => n.id.split(':'))
+            .filter(([chain, engine]) => byKey[chain!]?.cfg.engine?.toLowerCase() === engine?.toLowerCase())
+            .map(([chain, , pid]) => ({ chain: chain!, pid: pid! }))}
+          noteLink={(homeKey, pid) =>
+            `/note/${encodeURIComponent(noteId(homeKey, byKey[homeKey]?.cfg.engine ?? '', pid))}`
+          }
+        />
       )}
 
       {tab === 'issued' &&

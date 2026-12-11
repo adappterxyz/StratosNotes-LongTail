@@ -5,6 +5,7 @@
  * The Solana panels are in SolanaAccess.tsx; the hub on the note's chain is the same contract for both.
  */
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CheckCircle2, ExternalLink, Globe } from 'lucide-react';
 import { erc20Abi, formatEther, formatUnits, pad, parseAbi, parseUnits } from 'viem';
 import { accessOwed, NOTE_HUB_ABI } from '@sn/core';
@@ -655,5 +656,61 @@ export function OpenToEvm({
       )}
       <StatusLine state={state} />
     </section>
+  );
+}
+
+/** The portfolio: what the wallet holds through the desks on other chains, per note, with a link to claim. */
+export function EvmHoldings({
+  address,
+  notes,
+  noteLink,
+}: {
+  address: string;
+  /** The notes to look for: their chain and number. */
+  notes: { chain: string; pid: string | number }[];
+  noteLink: (homeKey: string, pid: bigint) => string;
+}) {
+  const { byKey } = useChains();
+  const key = notes.map((n) => `${n.chain}:${n.pid}`).join(',');
+  const held = usePolled(async () => {
+    const reads: Promise<{ home: string; spoke: EvmSpoke; pid: bigint; units: bigint }>[] = [];
+    for (const n of notes)
+      for (const spoke of evmHome(n.chain)?.spokes ?? []) {
+        const there = byKey[spoke.chain];
+        if (!there) continue;
+        const pid = BigInt(n.pid);
+        reads.push(
+          there.client
+            .readContract({
+              address: spoke.desk,
+              abi: deskAbi,
+              functionName: 'unitsOf',
+              args: [pid, address as `0x${string}`],
+            })
+            .then((u) => ({ home: n.chain, spoke, pid, units: BigInt(u) })),
+        );
+      }
+    return (await Promise.all(reads)).filter((h) => h.units > 0n);
+  }, [key, address, byKey]);
+  if (!held?.length) return null;
+  return (
+    <div className="xc-panel stack" data-evm-bought>
+      <strong>Bought from another chain</strong>
+      <p className="xs muted m-0">
+        Notes bought with another chain's stablecoin. The units are held for this wallet on the note's own chain; open a
+        note to claim what it has paid.
+      </p>
+      {held.map((h) => (
+        <div key={`${h.home}:${h.pid}:${h.spoke.chain}`} className="spread small" data-evm-holding={h.pid.toString()}>
+          <span>
+            <span className="num">{h.units.toString()}</span> units of note {h.pid.toString()} on{' '}
+            {byKey[h.home]?.cfg.name ?? h.home}, bought on {byKey[h.spoke.chain]?.cfg.name ?? h.spoke.chain}
+          </span>
+          <Link className="btn sm" to={noteLink(h.home, h.pid)}>
+            Open and claim
+          </Link>
+        </div>
+      ))}
+    </div>
   );
 }
