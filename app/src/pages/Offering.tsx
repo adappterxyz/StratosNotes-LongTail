@@ -24,6 +24,7 @@ import {
 } from '@sn/core';
 import { CASH_ASSET, EvmAdapter, NOTE_ASSET, noteView, PHASE_LABEL, positionOf, type NoteView } from '@sn/sdk';
 import { BuyFromSolana, OpenToSolana } from '../components/access/SolanaAccess';
+import { BuyFromEvm, OpenToEvm } from '../components/access/EvmAccess';
 import { useNarrow } from '../lib/useNarrow';
 import TasksPanel from '../components/TasksPanel';
 import EconomicsPanel from '../components/EconomicsPanel';
@@ -497,6 +498,28 @@ export default function OfferingPage() {
           )}
           {chain && !legacy && !o.custom && isIssuer && def && (
             <OpenToSolana
+              homeKey={s.chain}
+              pid={BigInt(s.pid)}
+              homeName={chain.cfg.name}
+              issuerRole={def.roles.indexOf('Issuer')}
+              subscribeStep={solanaSubscribeStep}
+              cashToken={s.assetTokens?.[CASH_ASSET] ?? ''}
+              unsold={remaining}
+              bookCloses={o.strikeDate}
+            />
+          )}
+
+          {/* Investing from another EVM chain (docs/HUB-AND-SPOKES.md): shown where the note chain has desks. */}
+          {chain && !legacy && !o.custom && (
+            <BuyFromEvm
+              homeKey={s.chain}
+              pid={BigInt(s.pid)}
+              homeName={chain.cfg.name}
+              cashToken={s.assetTokens?.[CASH_ASSET] ?? ''}
+            />
+          )}
+          {chain && !legacy && !o.custom && isIssuer && def && (
+            <OpenToEvm
               homeKey={s.chain}
               pid={BigInt(s.pid)}
               homeName={chain.cfg.name}
