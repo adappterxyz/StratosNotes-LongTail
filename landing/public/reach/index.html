@@ -203,7 +203,13 @@ function collateral(home, c) {
     return { s: 'none', short: 'No path from Solana', how: `The Solana vault’s receipts are minted on Base only. A note on ${H.short} cannot use collateral locked on Solana.`, ran: 'Use collateral on the note’s own chain, or issue the note on Base.', cell: 'Base notes only' };
   }
   if (c === 'base') return { s: 'live', short: `Locked on Base, receipt pledged on ${H.short}`, how: `The issuer locks tokens in a vault on Base. A receipt token is minted on ${H.short} about 20 minutes later and pledged to the note; it is burned to release the tokens when the note ends.`, ran: `${H.short} note 9 (11 Dec 2026) was backed by 0.5 TSLAc locked on Base.`, cell: `TSLAc, ${H.short} note 9` };
-  return { s: 'built', short: `Locked on ${C.short}, receipt pledged on ${H.short}`, how: `The issuer locks tokens in a vault on ${C.short}. A receipt token is minted on ${H.short} and pledged to the note; it is burned to release the tokens when the note ends.`, ran: 'Deployed for all six pairs of the three EVM chains and tested on forks. It ran on an earlier build; no note on the current engines has used it.', cell: 'Six pairs deployed' };
+  const ran = {
+    'base:rh': 'Base note 7 (11 Dec 2026) was backed by 0.5 TSLA locked on Robinhood Chain; it went back to the issuer there when the note was repaid.',
+    'base:bnb': 'Base note 8 (11 Dec 2026) was backed by 0.5 TSLAB locked on BNB Chain. The note defaulted and its holder was paid in TSLAB on BNB Chain.',
+    'rh:bnb': 'Robinhood Chain note 10 (11 Dec 2026) was backed by 0.5 TSLAB locked on BNB Chain; it went back to the issuer there when the note was repaid.',
+    'bnb:rh': 'BNB Chain note 10 (11 Dec 2026) was backed by 0.5 TSLA locked on Robinhood Chain; it went back to the issuer there when the note was repaid.',
+  }[`${home}:${c}`];
+  return { s: 'live', short: `Locked on ${C.short}, receipt pledged on ${H.short}`, how: `The issuer locks tokens in a vault on ${C.short}. A receipt token is minted on ${H.short} about 20 minutes later and pledged to the note; it is burned to release the tokens when the note ends.`, ran, cell: `${c === 'rh' ? 'TSLA' : 'TSLAB'}, ${H.short} note ${home === 'base' ? (c === 'rh' ? 7 : 8) : 10}` };
 }
 
 // What the investor leg is, for a note on `home` bought from `i`.

@@ -29,7 +29,7 @@ collateral's chain and the investor's chain, and it says what happens and whethe
 | Solana devnet (TSLAx) | Base | Run live: Base notes 1 to 3 |
 | Solana devnet | Robinhood Chain or BNB Chain | Not available: the Solana vault's receipts are minted on Base only |
 | Base (TSLAc) | Robinhood Chain or BNB Chain | Run live on 2026-12-11: Robinhood Chain note 9 and BNB Chain note 9, each backed by 0.5 TSLAc locked on Base; the receipts arrived about 20 minutes after locking |
-| Another of the three EVM chains, other pairs | Any of the three | Deployed for the other four pairs and tested on forks; no note on the current engines has used them |
+| Robinhood Chain (TSLA) or BNB Chain (TSLAB) | Either of the other two EVM chains | Run live on 2026-12-11 for all four pairs: Base notes 7 and 8, Robinhood Chain note 10 and BNB Chain note 10, each backed by 0.5 of a stock token locked on another chain. The tokens went back to the issuer on the chain they were locked on; after Base note 8 defaulted, its holder was paid in TSLAB on BNB Chain |
 
 **Where an investor can buy and be paid**
 
@@ -113,6 +113,8 @@ Underlyings are share prices from Chainlink's feeds unless said otherwise. "Call
 | 4 | 2026-12-09 | TSLA | TSLAc pledged on Base | 3 units on Base | Called early at check 2 on 10 Dec: each unit was paid 1.05 USDC (two 0.025 coupons and the 1.00 principal), and the 0.5 TSLAc was released to the issuer. The first Base note backed by a B20 stand-in, and the first sent with the Base builder code |
 | 5 | 2026-12-10 | TSLA | TSLAc pledged on Base | 3 units, all to BNB Chain | Coupon 1 paid, repaid in full at check 2 (1.05 per unit). The first note sold on another EVM chain: the holder paid 3 test USDT on BNB Chain, claimed 3.15 and received 3.05 there from the float after the 0.10 fee (tx `0x6190c77091e9707db3a3aa2312da95c424870568d5009c2af9425485aed9d71d`) |
 | 6 | 2026-12-11 | TSLA | TSLAc pledged on Base | 2 units, all to Robinhood Chain | Coupon 1 paid, repaid in full at check 2 (1.05 per unit). The holder paid 2 USDG on Robinhood Chain, claimed 2.10 and received 2.00 USDG there from the float |
+| 7 | 2026-12-11 | TSLA | TSLA locked on Robinhood Chain | 3 units: 1 on Base, 2 to BNB Chain | Coupon 1 paid, repaid in full at check 2 (1.025 per unit). The 0.5 TSLA was released to the issuer on Robinhood Chain. Opened to BNB Chain, bought there and claimed there through the app's screens, not scripts: the holder paid 2 test USDT and received 2.00 back from the float |
+| 8 | 2026-12-11 | TSLA | TSLAB locked on BNB Chain | 1 unit on Base | Coupon 1 paid; payment 2 missed because the issuer's wallet was short (0.84 USDC against 1.025 owed, after note 7's payment), default. The holder was paid in the collateral: 0.0029551181 TSLAB delivered on BNB Chain (tx on Base `0xda686a5f074fa301b2804c4eb7c9cf6f3dd2d878364c08f91827b48c4f97ac0e`); the other 0.4970448819 went back to the issuer there |
 
 ### Robinhood Chain testnet
 
@@ -126,6 +128,7 @@ All in USDG, with USDG as collateral unless the row says otherwise.
 | 5 | 2026-11-22 | TSLA, NVDA, 15-minute fixing | Coupon 1 paid, called at check 2, collateral released |
 | 8 | 2026-11-23 | ETH, BTC, 15-minute fixing, 5% disruption limit | All three payments made, held to maturity, collateral released |
 | 9 | 2026-12-11 | TSLA | Backed by 0.5 TSLAc locked on Base, not USDG. 5 units: 3 sold on Base, 2 on BNB Chain. Coupon 1 paid, repaid in full at check 2 (1.05 per unit); the holders were paid 3.05 USDC on Base and 2.00 test USDT on BNB Chain |
+| 10 | 2026-12-11 | TSLA | Backed by 0.5 TSLAB locked on BNB Chain, not USDG. 1 unit sold on Robinhood Chain. Coupon 1 paid, repaid in full at check 2 (1.025 per unit); the TSLAB was released to the issuer on BNB Chain |
 
 Notes 3, 6 and 7 were created and did not start. Robinhood's stock tokens have not yet been pledged in a note on this
 engine: that ran on the earlier build ([CROSS-CHAIN.md](CROSS-CHAIN.md), evidence section).
@@ -142,6 +145,7 @@ Notes on Binance's stock tokens, priced by Atlas and written only when CoinMarke
 | 7 | 2026-11-27 | not recorded in `deployments/notes` | nmUSD | Ended |
 | 8 | 2026-12-06 | TSLAB, NVDAB (worst of) | test USDT | Ended: redeemed, payments of 25 and 1,025 USDT |
 | 9 | 2026-12-11 | TSLA | test USDT | Ended: backed by 0.5 TSLAc locked on Base, not cash. 4 units: 2 sold on Base, 2 on Robinhood Chain. Coupon 1 paid, repaid in full at check 2 (1.05 per unit); the holders were paid 2.00 USDC on Base and 2.00 USDG on Robinhood Chain |
+| 10 | 2026-12-11 | TSLA | test USDT | Ended: backed by 0.5 TSLA locked on Robinhood Chain, not cash. 1 unit sold on BNB Chain. Coupon 1 paid, repaid in full at check 2 (1.025 per unit); the TSLA was released to the issuer on Robinhood Chain |
 
 Notes 1 and 2 were created and did not start. The chain's public RPC no longer serves these notes' event logs, so the
 payment-by-payment record of notes 3 to 7 cannot be re-read from it; the BNB Hack Bangkok submission
@@ -161,10 +165,10 @@ payment-by-payment record of notes 3 to 7 cannot be re-read from it; the BNB Hac
 
 | Notes bought from another EVM chain, the five remaining pairs | 2026-12-11 | Base note 6 from Robinhood Chain; Robinhood Chain note 9 from Base and BNB Chain; BNB Chain note 9 from Base and Robinhood Chain. Units confirmed 19 to 40 minutes after payment; the issuer's proceeds paid on each buying chain |
 | Cash claims paid from the floats, the five remaining pairs | 2026-12-11 | Each holder received what they were owed less the 0.10 fee (3.05, 2.00, 2.00, 2.00, 2.00), 19 to 42 minutes after claiming |
-| TSLAc locked on Base, receipts pledged on Robinhood Chain and BNB Chain | 2026-12-11 | 0.5 TSLAc for each of the two note 9s (lock txs on Base `0xde920c1d7d93c4c5204366543e920e61c8e733dbbefb89b4d7dab0196e4d8ee4`, `0x5675e08840123b32e42418618660cb92673d3798e18989ff0ddfbfdf92d7e939`); receipts minted about 20 minutes later. Not yet redeemed back to Base |
-
-Collateral locked on the other four EVM pairs (on Robinhood Chain or BNB Chain, or on Base's own notes from them) is
-deployed and tested on forks; no note on the current engines has pledged such a receipt yet.
+| TSLAc locked on Base, receipts pledged on Robinhood Chain and BNB Chain | 2026-12-11 | 0.5 TSLAc for each of the two note 9s (lock txs on Base `0xde920c1d7d93c4c5204366543e920e61c8e733dbbefb89b4d7dab0196e4d8ee4`, `0x5675e08840123b32e42418618660cb92673d3798e18989ff0ddfbfdf92d7e939`); receipts minted about 20 minutes later. When the notes ended the issuer bots burned the receipts and the TSLAc was released to the issuer on Base |
+| Stock tokens locked on Robinhood Chain and BNB Chain, receipts pledged on the other chains | 2026-12-11 | The four remaining pairs, 0.5 each: Base note 7 (TSLA on Robinhood Chain), Base note 8 (TSLAB on BNB Chain), Robinhood Chain note 10 (TSLAB on BNB Chain), BNB Chain note 10 (TSLA on Robinhood Chain). Receipts burned and tokens released by the issuer bots when the notes ended |
+| Collateral paid on another EVM chain after a default | 2026-12-11 | Base note 8: 0.0029551181 TSLAB delivered to the holder on BNB Chain |
+| A note opened, bought and claimed across chains through the app | 2026-12-11 | Base note 7 from BNB Chain: issuer sponsored, lent float, opened and claimed 2.00 USDT proceeds; investor bought 2 units and claimed 2.00 USDT. Screens driven in a browser by `scripts/demo/record-evm-spoke.ts` |
 
 ## What runs on the server
 
@@ -193,12 +197,11 @@ deployed and tested on forks; no note on the current engines has pledged such a 
 
 - No audit. No mainnet. No external users: every wallet in the runs above is a notes.markets test wallet.
 - Chainlink CRE runs in the simulator, not on a DON; its reports cannot carry the Base builder code.
-- Selling a note on another EVM chain has no screens in the app: the runs used scripts (`scripts/desk.ts`,
-  `scripts/hub.ts`).
-- The issuer bots on Robinhood Chain and BNB Chain do not yet send their new hubs' answers; in the runs they were
-  sent by hand (`hub.ts flush`). The bot knows the hubs from the next restart.
-- The floats are not rebalanced or watched: each claim moves cash from the paying chain's float to the note chain's,
-  and a claim larger than the float waits as a debt until it is topped up.
+- The screens for buying from another EVM chain and for opening a note to one (note page, portfolio) are built
+  and were run against the live contracts from a local build; they are not on notes.markets yet. They handle cash
+  claims only, not a claim in collateral.
+- The floats are not rebalanced automatically. `scripts/floats.ts` reports their balances and debts and can top up
+  or settle, but it is run by hand; a claim larger than the float waits as a debt until it is topped up.
 - No Solana desk for Robinhood Chain or BNB Chain notes, and no Solana collateral for them.
 - No timeout that refunds a cross-chain subscription whose answer never arrives.
 - A claim smaller than the route's 0.10 USDC fee pays nothing; claims add up, so a holder can wait.
