@@ -15,7 +15,8 @@ note, the monitor flags thin liquidity, concentrated ownership and stale prices,
 
 The flags help an issuer decide what to review. They do not approve collateral.
 
-**Nothing of the monitor is built yet.**
+Built on 13 December 2026 and run against live CoinGecko data: see the [README](../../README.md). It is not yet
+deployed to notes.markets, and no demo video exists.
 
 ## What is new and what is not
 
