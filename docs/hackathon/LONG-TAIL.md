@@ -16,7 +16,8 @@ note, the monitor flags thin liquidity, concentrated ownership and stale prices,
 The flags help an issuer decide what to review. They do not approve collateral.
 
 Built on 13 December 2026 and run against live CoinGecko data: see the [README](../../README.md). It is live at
-[notes.markets/monitor](https://notes.markets/monitor/) since 14 December 2026. No demo video exists yet.
+[notes.markets/monitor](https://notes.markets/monitor/) since 14 December 2026. Submitted through Superteam Earn on 14 December 2026, with a
+[demo video](https://www.youtube.com/watch?v=-kJsizTUAwg).
 
 ## What is new and what is not
 
@@ -51,7 +52,7 @@ the live page on the day.
 | Project | Collateral monitor for tokenized stocks (notes.markets) |
 | Live link | https://notes.markets/monitor/ |
 | Repository | https://github.com/adappterxyz/StratosNotes-LongTail |
-| Demo video | not recorded yet |
+| Demo video | https://www.youtube.com/watch?v=-kJsizTUAwg |
 | Track | Trading & Financial Markets |
 
 **One line.** Checks every Solana stock token CoinGecko lists and flags the ones that could not be sold if a note
