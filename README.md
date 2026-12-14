@@ -2,6 +2,8 @@
 
 **Entry for Long Tail, the CoinGecko API × Superteam hackathon. Track: Trading & Financial Markets.**
 
+**Live: [notes.markets/monitor](https://notes.markets/monitor/)**
+
 A stock token can have a quoted price and still be hard to sell. [notes.markets](https://notes.markets) issues
 structured notes backed by stock tokens; if a note defaults, that collateral has to be sold or handed to holders. The
 monitor checks every Solana stock token CoinGecko lists and flags the ones a note could not unwind: shallow pools,
